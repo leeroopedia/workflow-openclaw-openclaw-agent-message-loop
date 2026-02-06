@@ -1,0 +1,60 @@
+{
+  "agents": {
+    "defaultId": "general",
+    "defaults": {
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-4-20250514"
+      },
+      "workspace": "~/.openclaw/workspace"
+    },
+    "list": [
+      {
+        "id": "general",
+        "name": "General Assistant",
+        "workspace": "~/.openclaw/workspaces/general"
+      },
+      {
+        "id": "coder",
+        "name": "Coding Agent",
+        "workspace": "~/.openclaw/workspaces/coder",
+        "model": "anthropic/claude-sonnet-4-20250514",
+        "tools": {
+          "allow": ["group:filesystem", "group:execution", "group:web"]
+        }
+      },
+      {
+        "id": "researcher",
+        "name": "Research Agent",
+        "workspace": "~/.openclaw/workspaces/researcher",
+        "tools": {
+          "allow": ["web_search", "web_fetch", "read", "write"],
+          "deny": ["exec"]
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "coder",
+      "match": {
+        "channel": "discord",
+        "peer": { "kind": "channel", "id": "coding-help" }
+      }
+    },
+    {
+      "agentId": "researcher",
+      "match": {
+        "channel": "slack",
+        "accountId": "*"
+      }
+    }
+  ],
+  "session": {
+    "dmScope": "main",
+    "maxHistoryTurns": 50
+  },
+  "sandbox": {
+    "mode": "non-main"
+  }
+}

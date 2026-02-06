@@ -1,0 +1,29 @@
+{
+  "agents": {
+    "defaultId": "main",
+    "defaults": {
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-4-20250514"
+      },
+      "workspace": "~/.openclaw/workspace",
+      "tools": {}
+    },
+    "list": [
+      {
+        "id": "main",
+        "name": "Main Agent"
+      }
+    ]
+  },
+  "bindings": [],
+  "session": {
+    "dmScope": "main",
+    "maxHistoryTurns": 100,
+    "timezone": null
+  },
+  "channels": {},
+  "sandbox": {
+    "mode": "off"
+  }
+}
